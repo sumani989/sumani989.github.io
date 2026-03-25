@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>편리한 주소모음 사이트 활용 팁</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --lavender-header: #e6d8ff;
+      --lavender-deep: #b89be8;
+      --lavender-soft: #f6f1ff;
+      --lavender-accent: #efe7ff;
+      --text-main: #2d2a34;
+      --text-sub: #69657a;
+      --title: #634a92;
+      --card-border: rgba(184, 155, 232, 0.24);
+      --shadow: 0 16px 36px rgba(122, 99, 171, 0.12);
+    }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #fbf9ff 0%, #fffefe 100%);
+      line-height: 1.8;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #efe6ff 0%, var(--lavender-header) 48%, #f6f1ff 100%);
+      padding: 76px 20px 62px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .label {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      color: var(--title);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.95);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.2;
+      color: #5c4288;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 18px;
+      color: #6c6780;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: -30px auto 0;
+      padding: 0 20px 72px;
+    }
+
+    .intro,
+    .section,
+    .summary {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      padding: 30px;
+    }
+
+    .intro p,
+    .section p,
+    .summary p {
+      color: var(--text-sub);
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .mini-card {
+      background: linear-gradient(180deg, #ffffff 0%, #faf7ff 100%);
+      border: 1px solid rgba(184, 155, 232, 0.18);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .mini-card h3 {
+      color: var(--title);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eadcff, #c8b2f3);
+      color: #5c4288;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 8px 18px rgba(184, 155, 232, 0.24);
+      flex-shrink: 0;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      color: #4f3f72;
+    }
+
+    .highlight {
+      display: inline-block;
+      background: linear-gradient(transparent 58%, #ece2ff 58%);
+      color: #5b4488;
+      font-weight: 700;
+    }
+
+    .list,
+    .chips {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .chips li {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      border: 1px solid rgba(184, 155, 232, 0.2);
+      color: #634a92;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .list li {
+      width: calc(50% - 6px);
+      min-width: 250px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbf9ff 100%);
+      border: 1px solid rgba(184, 155, 232, 0.16);
+      border-radius: 18px;
+      padding: 16px 18px 16px 42px;
+      position: relative;
+      color: #564e66;
+    }
+
+    .list li::before {
+      content: "•";
+      position: absolute;
+      left: 18px;
+      top: 11px;
+      font-size: 22px;
+      color: #b59ae6;
+      font-weight: 800;
+    }
+
+    .flow-box,
+    .tip-box {
+      background: linear-gradient(135deg, #faf7ff 0%, #f3edff 100%);
+      border: 1px solid rgba(184, 155, 232, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .flow-box h3,
+    .tip-box h3 {
+      font-size: 20px;
+      color: var(--title);
+      margin-bottom: 12px;
+    }
+
+    .flow-step {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      color: #5f5870;
+      font-weight: 600;
+    }
+
+    .arrow {
+      color: #a98ae0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .summary {
+      text-align: center;
+    }
+
+    .summary strong {
+      color: #5c4288;
+    }
+
+    a {
+      color: #7c63b7;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 56px 18px 48px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .intro,
+      .section,
+      .summary {
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .section h2 {
+        font-size: 24px;
+      }
+
+      .list li {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="label">실사용 중심 주소모음 활용 가이드</span>
+      <h1>편리한 주소모음 사이트 활용 팁</h1>
+      <p>
+        반복 검색을 줄이고 인터넷 사용 흐름을 더 빠르게 만들 수 있도록,
+        실제로 체감되는 주소모음 활용 팁을 중심으로 정리했습니다.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p>
+        인터넷을 사용하다 보면 하루에도 여러 번 같은 사이트를 반복해서 찾게 됩니다.
+        뉴스 확인, 커뮤니티 방문, 쇼핑, 영상 시청까지 다양한 활동을 하다 보면 자연스럽게 사이트 이동 횟수가 많아지게 됩니다.
+      </p>
+      <p>
+        이때 주소모음 사이트를 잘 활용하면 단순히 편한 수준을 넘어
+        <span class="highlight">인터넷 사용하는 방식 자체가 달라질 수 있습니다</span>.
+      </p>
+
+      <div class="grid">
+        <div class="mini-card">
+          <h3>검색 횟수 감소</h3>
+          <p>반복적으로 찾던 사이트를 더 빠르게 열 수 있어 이동 시간이 줄어듭니다.</p>
+        </div>
+        <div class="mini-card">
+          <h3>사용 흐름 정리</h3>
+          <p>하루 루틴에 맞춰 사이트를 이용하면 인터넷 사용이 훨씬 단순해집니다.</p>
+        </div>
+        <div class="mini-card">
+          <h3>탐색 효율 향상</h3>
+          <p>기존 사이트 접근은 물론 새로운 사이트를 찾는 용도로도 활용할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">01</span>
+        <h2>첫 화면을 바꾸면 사용 속도가 달라집니다</h2>
+      </div>
+      <p>
+        많은 사람들이 주소모음 사이트를 필요할 때만 들어갑니다.
+        하지만 가장 효율적인 방법은 <span class="highlight">인터넷 시작을 주소모음으로 바꾸는 것</span>입니다.
+      </p>
+      <ul class="list">
+        <li>브라우저 시작페이지 설정</li>
+        <li>즐겨찾기 맨 위 등록</li>
+        <li>모바일 홈 화면 추가</li>
+      </ul>
+      <div class="tip-box">
+        <h3>활용 포인트</h3>
+        <p>이렇게 설정해두면 인터넷을 켜는 순간 바로 모든 사이트에 접근할 수 있어 검색 횟수가 눈에 띄게 줄어듭니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>자주 쓰는 흐름을 기준으로 활용하기</h2>
+      </div>
+      <p>
+        주소모음은 단순히 카테고리로 보는 것보다
+        <span class="highlight">내 사용 패턴 기준으로 보는 것이 훨씬 효율적입니다</span>.
+      </p>
+      <ul class="list">
+        <li>아침 → 뉴스 / 날씨</li>
+        <li>낮 → 업무 / 자료 검색</li>
+        <li>저녁 → 커뮤니티 / 영상</li>
+      </ul>
+      <p>
+        이 흐름에 맞춰 링크를 이용하면 찾는 시간이 아니라 바로 행동으로 연결됩니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">03</span>
+        <h2>검색 대신 바로 이동하는 습관 만들기</h2>
+      </div>
+      <p>
+        많은 사람들이 링크모음을 사용하면서도 여전히 검색을 병행합니다.
+        하지만 핵심은 <span class="highlight">검색을 줄이는 것이 아니라 없애는 것</span>입니다.
+      </p>
+      <div class="flow-box">
+        <h3>예시 비교</h3>
+        <div class="flow-step">
+          <span>기존</span>
+          <span class="arrow">→</span>
+          <span>검색</span>
+          <span class="arrow">→</span>
+          <span>클릭</span>
+          <span class="arrow">→</span>
+          <span>이동</span>
+        </div>
+      </div>
+      <div class="flow-box">
+        <h3>주소모음 활용</h3>
+        <div class="flow-step">
+          <span>클릭</span>
+          <span class="arrow">→</span>
+          <span>이동</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">04</span>
+        <h2>여러 사이트를 한 번에 열기 활용하기</h2>
+      </div>
+      <p>
+        <a href="https://www.totokeep.com">주소모음사이트</a>의 장점은 단순 접근이 아니라
+        <span class="highlight">동시 비교가 가능하다는 점</span>입니다.
+      </p>
+      <ul class="chips">
+        <li>쇼핑 가격 비교</li>
+        <li>뉴스 여러 매체 확인</li>
+        <li>커뮤니티 반응 체크</li>
+      </ul>
+      <p>
+        이 방법을 쓰면 정보 확인 속도가 크게 빨라집니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">05</span>
+        <h2>모바일에서는 더 적극적으로 활용하기</h2>
+      </div>
+      <p>
+        주소모음은 PC보다 모바일에서 더 강력하게 체감됩니다.
+        주소 입력 불편, 검색 반복 번거로움, 화면 전환이 느린 환경에서
+        <span class="highlight">앱 모음처럼 작동하기 때문입니다</span>.
+      </p>
+      <ul class="list">
+        <li>홈 화면 바로가기 추가</li>
+        <li>자주 쓰는 링크모음 고정</li>
+        <li>앱처럼 한 번에 접근하는 구조 만들기</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">06</span>
+        <h2>좋은 사이트 하나만 제대로 선택하기</h2>
+      </div>
+      <p>
+        여러 개의 주소모음 사이트를 쓰는 것보다
+        <span class="highlight">하나를 제대로 고르는 것이 훨씬 중요합니다</span>.
+      </p>
+      <ul class="chips">
+        <li>링크가 최신 상태인지</li>
+        <li>카테고리가 직관적인지</li>
+        <li>광고가 과하지 않은지</li>
+        <li>속도가 빠른지</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">07</span>
+        <h2>새로운 사이트 찾는 용도로도 활용하기</h2>
+      </div>
+      <p>
+        주소모음은 단순한 접속 도구가 아니라
+        <span class="highlight">탐색 도구로도 활용할 수 있습니다</span>.
+      </p>
+      <ul class="chips">
+        <li>새로운 커뮤니티 발견</li>
+        <li>유용한 사이트 찾기</li>
+        <li>다양한 서비스 비교</li>
+      </ul>
+      <p>
+        이렇게 활용하면 기존 사용과 새로운 발견까지 동시에 가능합니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="num">08</span>
+        <h2>나만의 루틴 만들기</h2>
+      </div>
+      <p>
+        주소모음은 결국 습관입니다.
+        가장 효과적인 방법은 <span class="highlight">나만의 사용 루틴을 만드는 것</span>입니다.
+      </p>
+      <ul class="list">
+        <li>출근 후 → 뉴스 확인</li>
+        <li>점심 전 → 커뮤니티 체크</li>
+        <li>퇴근 후 → 쇼핑 / 콘텐츠</li>
+      </ul>
+      <p>
+        이렇게 루틴에 맞춰 사용하면 인터넷 사용이 훨씬 정리됩니다.
+      </p>
+    </section>
+
+    <section class="summary">
+      <p>
+        <strong>주소모음 사이트</strong>를 잘 활용하면 반복 검색을 줄이고,
+        자주 쓰는 사이트 이동 속도를 높이며, 새로운 사이트 탐색까지 더 효율적으로 할 수 있습니다.
+        결국 중요한 것은 한 번의 접속이 아니라 계속 쓰기 쉬운 흐름을 만드는 것입니다.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
